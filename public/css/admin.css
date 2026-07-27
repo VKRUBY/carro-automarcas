@@ -1,0 +1,122 @@
+/* CarRo Automarcas — painel administrativo */
+:root {
+  --bg: #0B0B0C; --panel: #131417; --panel-2: #16171A; --line: rgba(242,240,236,0.1);
+  --ink: #F2F0EC; --muted: #8E8B84; --gold: #C8A046; --gold-2: #E0B75C; --danger: #d9564d;
+  --font-display: 'Oswald', system-ui, sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); font-size: 14px; margin: 4px 0 0; }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px;
+  font-family: var(--font-body); font-weight: 600; font-size: 14px; letter-spacing: 0.03em;
+  border: 1px solid transparent; cursor: pointer; border-radius: 6px; transition: all .15s ease; white-space: nowrap; }
+.btn--gold { background: var(--gold); color: var(--bg); }
+.btn--gold:hover { background: var(--gold-2); }
+.btn--ghost { background: transparent; border-color: rgba(242,240,236,0.24); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold-2); }
+.btn--sm { padding: 8px 14px; font-size: 13px; }
+.btn:disabled { opacity: .55; cursor: default; }
+.link-plain { color: var(--muted); text-decoration: none; font-size: 14px; }
+.link-plain:hover { color: var(--gold-2); }
+
+/* Login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login__box { width: min(400px, 100%); display: flex; flex-direction: column; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 36px 32px; text-align: center; }
+.login__box img { align-self: center; width: 92px; height: 92px; background: radial-gradient(ellipse 48% 38% at 50% 50%, #fff 99%, transparent 100%) no-repeat center; }
+.login__box h1 { font-size: 24px; text-transform: uppercase; }
+.login__box label { text-align: left; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.login__box input, .field input, .field textarea {
+  background: #0d0e10; border: 1px solid rgba(242,240,236,0.18); color: var(--ink);
+  padding: 12px 14px; border-radius: 6px; font-family: var(--font-body); font-size: 15px; }
+.login__box input:focus, .field input:focus { outline: none; border-color: var(--gold); }
+.login__box .btn { margin-top: 6px; }
+
+/* Topbar */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 12px 24px; background: #040507; border-bottom: 1px solid rgba(200,160,70,0.22); }
+.topbar__brand { display: flex; align-items: center; gap: 12px; }
+.topbar__brand img { background: radial-gradient(ellipse 48% 38% at 50% 50%, #fff 99%, transparent 100%) no-repeat center; }
+.topbar__brand div { display: flex; flex-direction: column; line-height: 1.25; }
+.topbar__brand strong { font-family: var(--font-display); letter-spacing: 0.02em; }
+.topbar__brand span { font-size: 12px; }
+.tabs { display: flex; gap: 4px; margin-inline: auto; }
+.tab { background: transparent; border: 0; color: var(--muted); font-family: var(--font-body); font-weight: 600;
+  font-size: 14px; padding: 10px 16px; cursor: pointer; border-radius: 6px; letter-spacing: 0.04em; }
+.tab:hover { color: var(--ink); }
+.tab.is-active { color: var(--gold-2); background: rgba(200,160,70,0.12); }
+.topbar__actions { display: flex; align-items: center; gap: 14px; }
+
+/* Layout */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+.pane-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.pane-head h2 { font-size: 26px; text-transform: uppercase; }
+.flash { margin-bottom: 18px; padding: 12px 16px; border-radius: 8px; font-size: 14px;
+  background: rgba(200,160,70,0.14); border: 1px solid rgba(200,160,70,0.4); color: var(--gold-2); }
+.flash.is-error { background: rgba(217,86,77,0.14); border-color: rgba(217,86,77,0.5); color: #f0a49d; }
+
+/* Cards de veículos */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden; }
+.card__media { aspect-ratio: 4/3; background: #1B1C20 center/cover no-repeat; display: grid; place-items: center; position: relative; }
+.card__media[data-empty="true"] { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.card__tag { position: absolute; top: 10px; left: 10px; background: rgba(11,11,12,0.85); color: var(--gold-2);
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; border-radius: 4px; }
+.card__hidden { position: absolute; top: 10px; right: 10px; background: rgba(11,11,12,0.85); color: var(--muted);
+  font-size: 11px; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 4px; }
+.card__body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card__name { font-size: 18px; text-transform: uppercase; }
+.card__version { font-size: 13px; color: var(--muted); }
+.card__price { margin-top: 4px; font-family: var(--font-display); color: var(--gold-2); font-size: 17px; }
+.card__foot { display: flex; gap: 8px; padding: 0 16px 16px; }
+.card__foot .btn { flex: 1; }
+.cards-empty { grid-column: 1/-1; padding: 40px; text-align: center; color: var(--muted); }
+
+/* Formulários */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field--wide { grid-column: 1 / -1; }
+.field--wide h3 { margin-top: 8px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-2);
+  border-top: 1px solid var(--line); padding-top: 18px; }
+.checkbox { flex-direction: row; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; cursor: pointer; }
+.checkbox input { width: 18px; height: 18px; accent-color: var(--gold); }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+/* Editor de slot de imagem */
+.slot-editor { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; padding: 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.slot-editor > label { font-size: 13px; color: var(--muted); }
+.slot-preview { aspect-ratio: 16/9; max-width: 360px; background: #1B1C20 center/cover no-repeat; border-radius: 8px;
+  border: 1.5px dashed rgba(242,240,236,0.2); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+.slot-preview--car { aspect-ratio: 4/3; }
+.slot-preview.has-image { border-style: solid; }
+.slot-preview::after { content: attr(data-empty-label); }
+.slot-preview.has-image::after { content: ''; }
+.slot-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; }
+.modal[hidden] { display: none; }
+.modal__scrim { position: absolute; inset: 0; background: rgba(0,0,0,0.62); }
+.modal__box { position: relative; width: min(620px, 100%); max-height: 92vh; display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid rgba(200,160,70,0.3); border-radius: 12px; overflow: hidden; }
+.modal__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.modal__head h2 { font-size: 21px; text-transform: uppercase; }
+.modal__close { background: none; border: 0; color: var(--muted); font-size: 26px; line-height: 1; cursor: pointer; }
+.modal__close:hover { color: var(--ink); }
+.modal__body { padding: 22px; overflow: auto; display: flex; flex-direction: column; gap: 18px; }
+.modal__foot { display: flex; align-items: center; gap: 10px; padding: 16px 22px; border-top: 1px solid var(--line); }
+#delete-car { color: var(--danger); border-color: rgba(217,86,77,0.4); }
+#delete-car:hover { background: rgba(217,86,77,0.14); border-color: var(--danger); color: #f0a49d; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .tabs { order: 3; width: 100%; margin: 0; }
+  .topbar { gap: 12px; }
+}

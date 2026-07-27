@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Este app não usa Service Worker. Remove qualquer SW/caches remanescente
+    // de outro projeto na mesma porta (localhost) que possa servir versão antiga.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { rs.forEach(function (r) { r.unregister(); }); })
+        .catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
+  </script>
+  <title>CarRo Automarcas — Seminovos, novos e motocicletas em Caxias do Sul</title>
+  <meta name="description" content="Revenda de carros seminovos, novos e motocicletas em Caxias do Sul/RS. Compra, venda, troca e consignação com procedência conferida e negociação transparente.">
+  <meta name="theme-color" content="#0B0B0C">
+  <link rel="icon" href="./assets/logo-carro.png">
+  <meta property="og:title" content="CarRo Automarcas — Transparente e fácil">
+  <meta property="og:description" content="Seminovos, novos e motos em Caxias do Sul. Estoque conferido e negociação direta.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/logo-carro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css?v=2">
+</head>
+<body id="topo">
+
+  <div class="nav-scrim" data-nav-close></div>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="#topo" aria-label="CarRo Automarcas — início">
+        <img src="./assets/logo-carro.png" alt="CarRo Automarcas" width="74" height="74">
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" data-nav>
+        <a href="#estoque" data-nav-close>Estoque</a>
+        <a href="#servicos" data-nav-close>Serviços</a>
+        <a href="#vender" data-nav-close>Venda seu carro</a>
+        <a href="#sobre" data-nav-close>A loja</a>
+        <a class="btn btn--gold" data-wa data-wa-text="Olá! Vim pelo site e quero falar com a CarRo Automarcas." data-nav-close>
+          <span class="pip"></span> Chama no WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__content">
+      <span class="eyebrow">Seminovos · Novos · Motos</span>
+      <h1 class="hero__title">Transparente e fácil,<br><span class="accent">assim que a gente</span><br>trabalha</h1>
+      <p class="hero__lead">Comprar, vender ou trocar seu carro sem dor de cabeça. Somos revenda em Caxias do Sul há mais de uma década, com estoque conferido e negociação direta — do popular ao premium.</p>
+      <div class="hero__cta">
+        <a href="#estoque" class="btn btn--gold">Ver estoque</a>
+        <a href="#vender" class="btn btn--ghost">Quero vender o meu</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__value">+10</span><span class="stat__label">Anos na Serra</span></div>
+        <div class="stat"><span class="stat__value">100%</span><span class="stat__label">Procedência conferida</span></div>
+        <div class="stat"><span class="stat__value">Todas</span><span class="stat__label">Marcas e faixas</span></div>
+      </div>
+    </div>
+    <div class="hero__media">
+      <div class="img-slot" data-img="hero" data-label="Foto do pátio da loja ou do carro destaque"></div>
+      <div class="hero__phone">
+        <div class="hero__phone-inner">
+          <span class="hero__phone-label">Ligue agora</span>
+          <span class="hero__phone-num" data-field="telefone">(54) 3019-3300</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Estoque ──────────────────────────────────────────────────────── -->
+  <section id="estoque" class="section">
+    <div class="shell">
+      <div class="section__head">
+        <div class="section__head-main">
+          <span class="eyebrow">Estoque</span>
+          <h2 class="section-title">Destaques da semana</h2>
+          <div class="rule"><span class="dot"></span></div>
+          <p class="section__desc">Todo veículo passa por revisão e checagem de procedência antes de entrar no pátio. Laudo e histórico à disposição na visita.</p>
+        </div>
+        <a class="btn btn--outline-gold" data-wa data-wa-text="Olá! Quero consultar a disponibilidade de veículos no estoque.">Consultar disponibilidade</a>
+      </div>
+      <div class="cars-grid" data-cars>
+        <div class="cars-loading">Carregando estoque…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Serviços ─────────────────────────────────────────────────────── -->
+  <section id="servicos" class="section section--alt">
+    <div class="shell">
+      <div class="section__head-main" style="margin-bottom: 48px;">
+        <span class="eyebrow">Serviços</span>
+        <h2 class="section-title">O ciclo completo do seu carro</h2>
+        <div class="rule"><span class="dot"></span></div>
+      </div>
+      <div class="services">
+        <article class="service">
+          <span class="service__num"><span>01</span></span>
+          <h3 class="service__title">Compra de seminovos</h3>
+          <p class="service__text">Estoque de carros novos, seminovos e motocicletas de todas as marcas — do popular ao premium, com financiamento aprovado na hora.</p>
+          <a href="#estoque" class="service__cta">Ver estoque →</a>
+        </article>
+        <article class="service">
+          <span class="service__num"><span>02</span></span>
+          <h3 class="service__title">Consignação</h3>
+          <p class="service__text">Seu carro no nosso pátio, anunciado por nós. A gente atende, negocia e cuida da papelada; você só assina no fim.</p>
+          <a data-wa data-wa-text="Olá! Quero consignar meu carro com a CarRo Automarcas." class="service__cta">Consignar meu carro →</a>
+        </article>
+        <article class="service">
+          <span class="service__num"><span>03</span></span>
+          <h3 class="service__title">Troca e compra direta</h3>
+          <p class="service__text">Avaliamos seu veículo na hora e cobrimos a diferença na troca. Se preferir dinheiro à vista, compramos direto.</p>
+          <a data-wa data-wa-text="Olá! Quero avaliar meu veículo para troca ou venda." class="service__cta">Avaliar veículo →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Venda seu carro ──────────────────────────────────────────────── -->
+  <section id="vender" class="sell">
+    <div class="sell__media">
+      <div class="img-slot" data-img="vender" data-label="Foto de avaliação do veículo ou entrega de chave"></div>
+    </div>
+    <div class="sell__content">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <span class="eyebrow">Consignação e compra</span>
+        <h2 class="sell__title">Venda seu carro sem dor de cabeça</h2>
+        <p class="sell__lead">A gente cuida do anúncio, das visitas, da burocracia e da transferência. Você escolhe: consignação no nosso pátio ou venda direta para a loja.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__n">01</span><div class="step__body"><span class="step__title">Avaliação</span><span class="step__text">Trazendo o carro ou mandando fotos e dados pelo WhatsApp.</span></div></li>
+        <li class="step"><span class="step__n">02</span><div class="step__body"><span class="step__title">Proposta aberta</span><span class="step__text">Você vê o valor de consignação e o de compra direta, lado a lado.</span></div></li>
+        <li class="step"><span class="step__n">03</span><div class="step__body"><span class="step__title">Anúncio e visitas</span><span class="step__text">Nós fotografamos, anunciamos e atendemos todos os interessados.</span></div></li>
+        <li class="step"><span class="step__n">04</span><div class="step__body"><span class="step__title">Transferência</span><span class="step__text">Documentação e transferência resolvidas pela loja, sem fila.</span></div></li>
+      </ol>
+      <a data-wa data-wa-text="Olá! Quero avaliar meu veículo com a CarRo Automarcas." class="btn btn--gold" style="align-self:flex-start;">Avaliar meu veículo</a>
+    </div>
+  </section>
+
+  <!-- ── A loja ───────────────────────────────────────────────────────── -->
+  <section id="sobre" class="section">
+    <div class="shell about">
+      <div class="about__head">
+        <span class="eyebrow">A loja</span>
+        <h2 class="section-title">Gente da Serra, negociando com gente da Serra</h2>
+        <div class="rule" style="margin-top:6px;"><span class="dot"></span></div>
+        <img class="about__logo" src="./assets/logo-carro.png" alt="CarRo Automarcas">
+      </div>
+      <div class="about__body">
+        <p class="about__p1">A CarRo Automarcas nasceu na Rua Tronca para atender quem precisa de um carro de verdade: conferido, com preço aberto e conversa honesta. Trabalhamos com seminovos e novos de todas as marcas, motocicletas e clássicos — e atendemos toda a região de Caxias do Sul.</p>
+        <p class="about__p2">Somos parceiros de programas como o Move Brasil e mantemos o compromisso de não empurrar negócio: se o carro não é para você, a gente diz. É isso que sustenta indicação de cliente para cliente há anos.</p>
+        <div class="values">
+          <div class="value"><span class="value__title">Preço aberto</span><span class="value__text">Valor de tabela e margem explicados antes de qualquer proposta.</span></div>
+          <div class="value"><span class="value__title">Sem empurrar</span><span class="value__text">Indicamos o carro certo para o seu uso, não o que precisa sair do pátio.</span></div>
+          <div class="value"><span class="value__title">Laudo à mão</span><span class="value__text">Histórico, revisão e checagem de procedência disponíveis na visita.</span></div>
+          <div class="value"><span class="value__title">Pós-venda</span><span class="value__text">Ajuda com documentação e dúvidas depois que a chave já é sua.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contato ──────────────────────────────────────────────────────── -->
+  <section id="contato" class="section section--alt">
+    <div class="shell contact">
+      <div class="contact__col">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <span class="eyebrow">Contato e visita</span>
+          <h2 class="section-title">Passa na loja ou chama no WhatsApp</h2>
+        </div>
+        <div class="contact__rows">
+          <div class="contact__row"><span class="contact__label">Endereço</span><span class="contact__value" data-field="endereco">Rua Tronca, 3270 · Rio Branco</span></div>
+          <div class="contact__row"><span class="contact__label">Cidade</span><span class="contact__value" data-field="cidade">Caxias do Sul · RS</span></div>
+          <div class="contact__row"><span class="contact__label">Telefone</span><span class="contact__value"><a data-field-link="telefone" data-tel href="#">(54) 3019-3300</a></span></div>
+          <div class="contact__row"><span class="contact__label">Instagram</span><span class="contact__value" data-field="instagram">@carroautomarcas</span></div>
+          <div class="contact__row"><span class="contact__label">Atendimento</span><span class="contact__value" data-field="atendimento">Seg a sex 8h–18h30 · Sáb 9h–13h</span></div>
+        </div>
+        <div class="contact__actions">
+          <a class="btn btn--gold" data-wa data-wa-text="Olá! Quero falar com a CarRo Automarcas.">Chamar no WhatsApp</a>
+          <a class="btn btn--ghost" data-map target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+      </div>
+      <div class="contact__map">
+        <div class="contact__map-inner">
+          <div class="img-slot" data-img="fachada" data-label="Fachada da loja na Rua Tronca"></div>
+        </div>
+        <div class="contact__map-caption">
+          <span class="contact__map-title" data-field="endereco">Rua Tronca, 3270</span>
+          <span class="contact__map-sub"><span data-field="cidade">Bairro Rio Branco · Caxias do Sul</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Rodapé ───────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <div class="footer-brand">
+        <img src="./assets/logo-carro.png" alt="CarRo Automarcas" width="60" height="60">
+        <div class="footer-brand__meta">
+          <span class="footer-brand__city" data-field="cidade">Caxias do Sul · RS</span>
+          <span class="footer-brand__tag"><span>transparente e fácil</span></span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a data-field="instagram" data-ig href="#" target="_blank" rel="noopener">@carroautomarcas</a>
+        <a data-field-link="telefone" data-tel href="#">(54) 3019-3300</a>
+        <span>© <span data-year>2026</span></span>
+        <a class="admin-link" href="/admin">Área administrativa</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa data-wa-text="Olá! Vim pelo site da CarRo Automarcas." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.48-1.38-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+    <span class="wa-float__text">WhatsApp</span>
+  </a>
+
+  <script src="./js/app.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Este app não usa Service Worker. Remove qualquer SW/caches remanescente
+    // de outro projeto na mesma porta (localhost) que possa servir versão antiga.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { rs.forEach(function (r) { r.unregister(); }); })
+        .catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
+  </script>
+  <title>Entrar · CarRo Automarcas</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/logo-carro.png">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/admin.css?v=2">
+</head>
+<body>
+  <div class="login">
+    <form class="login__box" id="login-form">
+      <img src="./assets/logo-carro.png" alt="CarRo Automarcas" width="72" height="72">
+      <h1>Painel administrativo</h1>
+      <p class="muted">Entre para gerenciar o catálogo e as imagens do site.</p>
+      <label>Senha
+        <input type="password" id="login-pass" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn--gold" type="submit">Entrar</button>
+      <p class="error" id="login-error" hidden></p>
+    </form>
+  </div>
+
+  <script src="./js/login.js?v=1" defer></script>
+</body>
+</html>

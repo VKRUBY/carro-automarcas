@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Este app não usa Service Worker. Remove qualquer SW/caches remanescente
+    // de outro projeto na mesma porta (localhost) que possa servir versão antiga.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { rs.forEach(function (r) { r.unregister(); }); })
+        .catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
+  </script>
+  <title>Painel · CarRo Automarcas</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/logo-carro.png">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/admin.css?v=2">
+</head>
+<body>
+
+  <!-- ── App ──────────────────────────────────────────────────────────── -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar__brand">
+        <img src="./assets/logo-carro.png" alt="" width="42" height="42">
+        <div>
+          <strong>CarRo Automarcas</strong>
+          <span class="muted">Painel de gestão</span>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab is-active" data-tab="cars">Catálogo</button>
+        <button class="tab" data-tab="site">Site &amp; imagens</button>
+      </nav>
+      <div class="topbar__actions">
+        <a href="/" target="_blank" class="link-plain">Ver site ↗</a>
+        <button class="btn btn--ghost btn--sm" id="logout">Sair</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="flash" class="flash" hidden></div>
+
+      <!-- Catálogo -->
+      <section id="tab-cars" class="tabpane">
+        <div class="pane-head">
+          <div>
+            <h2>Catálogo de veículos</h2>
+            <p class="muted" id="cars-count">—</p>
+          </div>
+          <button class="btn btn--gold" id="new-car">+ Novo veículo</button>
+        </div>
+        <div id="cars-list" class="cards"></div>
+      </section>
+
+      <!-- Site & imagens -->
+      <section id="tab-site" class="tabpane" hidden>
+        <div class="pane-head"><h2>Informações e imagens do site</h2></div>
+        <form id="site-form" class="form-grid">
+          <div class="field"><label>Nome</label><input name="nome"></div>
+          <div class="field"><label>Telefone</label><input name="telefone" placeholder="(54) 3019-3300"></div>
+          <div class="field"><label>WhatsApp (com DDI/DDD, só números)</label><input name="whatsapp" placeholder="5554999999999"></div>
+          <div class="field"><label>Instagram</label><input name="instagram" placeholder="@carroautomarcas"></div>
+          <div class="field field--wide"><label>Endereço</label><input name="endereco"></div>
+          <div class="field"><label>Cidade / UF</label><input name="cidade"></div>
+          <div class="field"><label>Atendimento</label><input name="atendimento"></div>
+          <div class="field field--wide"><label>Link do mapa (Google Maps)</label><input name="mapaUrl"></div>
+          <div class="field field--wide check">
+            <label class="checkbox"><input type="checkbox" name="precoVisivel"> Mostrar os preços dos veículos no site</label>
+          </div>
+
+          <div class="field field--wide"><h3>Imagens fixas do site</h3></div>
+          <div class="slot-editor" data-slot="hero">
+            <label>Hero (pátio / carro destaque)</label>
+            <div class="slot-preview" data-preview></div>
+            <div class="slot-actions">
+              <input type="file" accept="image/*" data-file hidden>
+              <button type="button" class="btn btn--ghost btn--sm" data-pick>Enviar imagem</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-clear>Remover</button>
+            </div>
+          </div>
+          <div class="slot-editor" data-slot="vender">
+            <label>Venda seu carro (avaliação / entrega)</label>
+            <div class="slot-preview" data-preview></div>
+            <div class="slot-actions">
+              <input type="file" accept="image/*" data-file hidden>
+              <button type="button" class="btn btn--ghost btn--sm" data-pick>Enviar imagem</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-clear>Remover</button>
+            </div>
+          </div>
+          <div class="slot-editor" data-slot="fachada">
+            <label>Fachada da loja (contato)</label>
+            <div class="slot-preview" data-preview></div>
+            <div class="slot-actions">
+              <input type="file" accept="image/*" data-file hidden>
+              <button type="button" class="btn btn--ghost btn--sm" data-pick>Enviar imagem</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-clear>Remover</button>
+            </div>
+          </div>
+
+          <div class="field field--wide form-actions">
+            <button class="btn btn--gold" type="submit">Salvar alterações</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ── Modal de edição de veículo ───────────────────────────────────── -->
+  <div class="modal" id="car-modal" hidden>
+    <div class="modal__scrim" data-close></div>
+    <form class="modal__box" id="car-form">
+      <div class="modal__head">
+        <h2 id="car-modal-title">Novo veículo</h2>
+        <button type="button" class="modal__close" data-close aria-label="Fechar">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="slot-editor" data-slot="carro">
+          <label>Foto do veículo</label>
+          <div class="slot-preview slot-preview--car" data-preview></div>
+          <div class="slot-actions">
+            <input type="file" accept="image/*" data-file hidden>
+            <button type="button" class="btn btn--ghost btn--sm" data-pick>Enviar foto</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-clear>Remover</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field field--wide"><label>Modelo *</label><input name="modelo" required placeholder="VW T-Cross"></div>
+          <div class="field field--wide"><label>Versão</label><input name="versao" placeholder="Comfortline 1.0 TSI"></div>
+          <div class="field"><label>Selo / categoria</label><input name="tag" placeholder="Seminovo, Premium, SUV…"></div>
+          <div class="field"><label>Preço</label><input name="preco" placeholder="R$ 118.900"></div>
+          <div class="field field--wide"><label>Especificações (separadas por vírgula)</label><input name="especificacoes" placeholder="2021, Automático, Flex"></div>
+          <div class="field field--wide check"><label class="checkbox"><input type="checkbox" name="destaque" checked> Exibir na página inicial (destaques)</label></div>
+        </div>
+        <p class="error" id="car-error" hidden></p>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" id="delete-car" hidden>Excluir</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn--gold" id="save-car">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="./js/admin.js?v=2" defer></script>
+</body>
+</html>

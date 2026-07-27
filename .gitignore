@@ -1,0 +1,10 @@
+node_modules/
+data/*.json
+data/*.tmp
+public/assets/uploads/*
+!public/assets/uploads/.gitkeep
+npm-debug.log*
+.DS_Store
+
+lighthouse-report.*
+.claude/
